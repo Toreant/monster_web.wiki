@@ -44,8 +44,10 @@ Linux是自带openssl的，window下也可以通过xampp等软件，他们也会
 
 - cd /etc/nginx/conf.d
 - sudo openssl genrsa -des3 -out monster.key 1024
-- sudo openssl  req -new -key monster.key -out monster.csr
-- sudo openssl rsa -in monster.key  -out monster.key  
+- sudo openssl req -new -key monster.key -out monster.csr
+- sudo cp monster.key monster.key.org
+- sudo openssl rsa -in monster.key.org -out monster.key
+- sudo openssl x509 -req -days 365 -in monster.csr -signkey monster.key -out monster.crt 
 
 接着配置nginx文件```/etx/nginx/sites-enabled```  
 
